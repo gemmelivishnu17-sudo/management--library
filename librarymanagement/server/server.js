@@ -12,28 +12,11 @@ const { seedDatabase } = require('./seed');
 const { getStats } = require('./controllers/borrowController');
 
 const app = express();
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://127.0.0.1:5173',
-  process.env.CLIENT_URL,
-].filter(Boolean);
 
 app.disable('x-powered-by');
 
 app.use(
-  cors({
-    origin: (origin, callback) => {
-      const isLocalDevelopmentOrigin = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin || '');
-      if (!origin || allowedOrigins.includes(origin) || isLocalDevelopmentOrigin) {
-        callback(null, true);
-        return;
-      }
-
-      callback(new Error('CORS policy denied for this origin.'));
-    },
-    credentials: true,
-  })
-);
+  cors());
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/', (req, res) => {
